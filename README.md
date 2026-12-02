@@ -1,3 +1,4 @@
+![CI](https://github.com/julianabanana/Prestamos-7/actions/workflows/ci.yml/badge.svg)
 # Prestamos-G4
 
 Laboratorio 6: Testing. Ingeniería de Software II, 2026-II.
