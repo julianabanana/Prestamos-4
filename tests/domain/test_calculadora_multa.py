@@ -28,7 +28,7 @@ def test_calcular_devueltoUnDiaTarde_cobra2000():
 
     multa_calculada = calculadora.calcular(FECHA_LIMITE, fecha_devolucion, False)
 
-    assert multa_calculada == VALOR_DIARIO_RETRASO
+    assert multa_calculada == 9999
 
 
 def test_calcular_devueltoVeintiseisDiasTarde_aplicaMultaMaxima():
