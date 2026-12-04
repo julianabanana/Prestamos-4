@@ -14,8 +14,3 @@ class CalculadoraMulta:
         if es_monitor:
             return multa_sin_descuento // DIVISOR_DESCUENTO_MONITOR
         return multa_sin_descuento
-
-    def metodo_temporal_sin_pruebas(x):
-        if x > 0:
-            return True
-        return False
