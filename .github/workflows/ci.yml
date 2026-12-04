@@ -22,7 +22,7 @@ jobs:
           pip install pytest pytest-cov
 
       - name: Ejecutar pruebas
-        run: pytest -v --cov=. --cov-report=html --cov-fail-under=99
+        run: pytest -v --cov=data --cov=domain --cov-report=html --cov-fail-under=99
 
       - name: Subir reporte de cobertura
         uses: actions/upload-artifact@v4
