@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']                 # se activa con etiquetas como v0.7.0
+
+permissions:
+  contents: write                # permiso mínimo para crear la release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Ejecutar pruebas y cobertura   # nunca se publica algo sin probar
+        env:
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        run: pytest -v --cov=data --cov=domain --cov-fail-under=80
+
+      - name: Empaquetar artefacto del proyecto
+        run: |
+          mkdir -p dist
+          tar -czf dist/prestamos-app-${GITHUB_REF_NAME}.tar.gz data/ domain/ requirements.txt
+
+      - name: Publicar la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --generate-notes
